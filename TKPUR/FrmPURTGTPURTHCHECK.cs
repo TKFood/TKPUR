@@ -201,7 +201,7 @@ namespace TKPUR
             sqlConn = new SqlConnection(sqlsb.ConnectionString);
 
             StringBuilder Sequel = new StringBuilder();
-            Sequel.AppendFormat(@"SELECT FORM FROM [TKPUR].[dbo].[PURREPORTFORM] WHERE [REPORT]='應付' ORDER BY ID ");
+            Sequel.AppendFormat(@"SELECT FORM FROM [TKPUR].[dbo].[PURREPORTFORM]  WHERE [ISUSED]='Y' AND [REPORT]='應付' ORDER BY ID ");
             SqlDataAdapter da = new SqlDataAdapter(Sequel.ToString(), sqlConn);
             DataTable dt = new DataTable();
             sqlConn.Open();
@@ -985,6 +985,8 @@ namespace TKPUR
             report1 = new Report();
 
             report1.Load(@"REPORT\應付憑單憑証.frx");
+            //傳入SIGNS，當簽名檔的判斷
+            report1.SetParameterValue("SIGNS", "");
 
             //20210902密
             Class1 TKID = new Class1();//用new 建立類別實體
