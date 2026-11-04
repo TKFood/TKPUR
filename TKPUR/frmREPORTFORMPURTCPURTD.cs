@@ -141,7 +141,7 @@ namespace TKPUR
             sqlConn = new SqlConnection(sqlsb.ConnectionString);
 
             StringBuilder Sequel = new StringBuilder();
-            Sequel.AppendFormat(@"SELECT FORM FROM [TKPUR].[dbo].[PURREPORTFORM] WHERE [REPORT]='憑証回傳' ORDER BY ID  ");
+            Sequel.AppendFormat(@"SELECT FORM FROM [TKPUR].[dbo].[PURREPORTFORM] WHERE [ISUSED]='Y' AND  [REPORT]='憑証回傳'  ORDER BY ID  ");
             SqlDataAdapter da = new SqlDataAdapter(Sequel.ToString(), sqlConn);
             DataTable dt = new DataTable();
             sqlConn.Open();
@@ -251,9 +251,9 @@ namespace TKPUR
                 }
             }
 
-            if (string.IsNullOrEmpty(PRINTSPURTCPURTD))
+            if (string.IsNullOrEmpty(PRINTSPURTCPURTD)) 
             {
-                MessageBox.Show("請選擇要列印的採購單", "提示");
+                MessageBox.Show("請選擇要列印的採購單", "提示");   
                 return;
             }
 

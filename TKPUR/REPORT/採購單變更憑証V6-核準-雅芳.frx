@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Report ScriptLanguage="CSharp" DoublePass="true" ReportInfo.Created="06/23/2022 11:41:00" ReportInfo.Modified="06/25/2026 14:47:35" ReportInfo.CreatorVersion="2017.4.1.0">
+<Report ScriptLanguage="CSharp" DoublePass="true" ReportInfo.Created="06/23/2022 11:41:00" ReportInfo.Modified="11/04/2026 09:54:40" ReportInfo.CreatorVersion="2017.4.1.0">
   <ScriptText>using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -37,6 +37,11 @@ namespace FastReport
         Picture1.ImageLocation=@&quot;\\192.168.1.109\prog更新\TKPUR\REPORT\簽名檔\徐雅芳.png&quot;; 
         Picture2.ImageLocation=@&quot;\\192.168.1.109\prog更新\TKPUR\REPORT\簽名檔\林利蓉.png&quot;; 
       }
+      else if(!String.IsNullOrEmpty(SIGNS) &amp;&amp;SIGNS.Equals(&quot;林憶珊-簽名&quot;))
+      {
+        Picture1.ImageLocation=@&quot;\\192.168.1.109\prog更新\TKPUR\REPORT\簽名檔\徐雅芳.png&quot;; 
+        Picture2.ImageLocation=@&quot;\\192.168.1.109\prog更新\TKPUR\REPORT\簽名檔\林憶珊.png&quot;; 
+      }
       else if(!String.IsNullOrEmpty(SIGNS) &amp;&amp;SIGNS.Equals(&quot;憑証回傳&quot;))
       {
         Picture1.Visible=false;
@@ -47,7 +52,7 @@ namespace FastReport
 }
 </ScriptText>
   <Dictionary>
-    <MsSqlDataConnection Name="Connection" ConnectionString="rijcmlqHwzMSgwTFaHpjtG3vsOj8Zy6q+uhwpDsytgWqwZQZyEQUQyQ022aWUGqU90pHzzNjHuzu89K+RQ2LIBVx1fpgNkNJhwC4eetn2/Uy0fMrO7zDUE5AmRb+0bcYI+lxqpN+i5gA3VDGcwlcfm6L9ZMsLrZ3U+wEDtHCQtd9vw2XUG1fwMLENYUHFjk+PaMwAlc">
+    <MsSqlDataConnection Name="Connection" ConnectionString="rijcmlqHwzMSgwTFaHpjtG3vsOj8Zy6q+uhwpDsytgWqwZQZyEQUQyQ022aWUGqU90pHzzNjHuzu89K+RQ2LIBVx1fpgNkNJhwC4eetn2/Uy0fMrO7zDUE5AmRb+0bcYI+lxqpN+i5gA3VDGcwlcfm6L9ZMsLrZ3U+wEDtHCQtd9vw2XUGjyc3T3ffzHgk9Rh06zXYN">
       <TableDataSource Name="Table" DataType="System.Int32" Enabled="true" SelectCommand="&#13;&#10;SELECT *&#13;&#10;,CASE WHEN TE018='1' THEN '應稅內含' WHEN TE018='2' THEN '應稅外加' WHEN TE018='3' THEN '零稅率' WHEN TE018='4' THEN '免稅 'WHEN TE018='9' THEN '不計稅' END AS TE018NAME&#13;&#10;,CASE WHEN TE118='1' THEN '應稅內含' WHEN TE118='2' THEN '應稅外加' WHEN TE118='3' THEN '零稅率' WHEN TE118='4' THEN '免稅 'WHEN TE118='9' THEN '不計稅' END AS TE118NAME&#13;&#10;,PURTE.UDF02 AS 'UOF單號'&#13;&#10;,CONVERT(DECIMAL(16,3),TE008) AS NEWTE008&#13;&#10;,CONVERT(DECIMAL(16,3),TE108) AS NEWTE108&#13;&#10;,CONVERT(DECIMAL(16,3),TF011) AS NEWTF011&#13;&#10;,CONVERT(DECIMAL(16,0),TF012) AS NEWTF012&#13;&#10;,CONVERT(DECIMAL(16,3),TF111) AS NEWTF111&#13;&#10;,CONVERT(DECIMAL(16,0),TF112) AS NEWTF112&#13;&#10;,(SELECT TOP 1 [COMMENT] FROM [192.168.1.223].[UOF].[dbo].[View_TB_WKF_TASK_PUR_COMMENT] WHERE [View_TB_WKF_TASK_PUR_COMMENT].[DOC_NBR]=PURTE.UDF02 COLLATE Chinese_Taiwan_Stroke_BIN) AS '採購簽核意見'&#13;&#10;,[PACKAGE_SPEC] AS '外包裝及驗收標準'&#13;&#10;,[PRODUCT_APPEARANCE] AS '產品外觀'&#13;&#10;,[COLOR] AS '色澤'&#13;&#10;,[FLAVOR] AS '風味'&#13;&#10;,[BATCHNO] AS '產品批號'&#13;&#10;,[TB012] AS '請購單身備註'&#13;&#10;,INVMB.MB113&#13;&#10;,INVMA.[MA003] AS '產地'&#13;&#10;,PURMA.MA003 AS '公司全名'&#13;&#10;,PURMA.MA013 AS '聯絡人'&#13;&#10;&#13;&#10;&#13;&#10;FROM [TK].dbo.PURTF WITH(NOLOCK)&#13;&#10;LEFT JOIN  [TKRESEARCH].[dbo].[TB_ORIENTS_CHECKLISTS] ON [TB_ORIENTS_CHECKLISTS].MB001=TF005&#13;&#10;LEFT JOIN [TK].dbo.PURTD ON TD001=TF001 AND TD002=TF002 AND TD003=TF004&#13;&#10;LEFT JOIN  [TK].dbo.INVMB ON INVMB.MB001=TD004&#13;&#10;LEFT JOIN (SELECT MA001,MA002,MA003 FROM [TK].dbo.INVMA ) INVMA ON INVMA.MA001='7' AND INVMA.MA002=MB113&#13;&#10;LEFT JOIN [TK].dbo.PURTB ON TB001=TD026 AND TB002=TD027 AND TB003=TD028&#13;&#10;,[TK].dbo.PURTE WITH(NOLOCK)&#13;&#10;LEFT JOIN [TK].dbo.CMSMQ WITH(NOLOCK) ON MQ001=TE001&#13;&#10;LEFT JOIN [TK].dbo.PURMA WITH(NOLOCK) ON MA001=TE005&#13;&#10;LEFT JOIN [TK].dbo.PURTC WITH(NOLOCK) ON TC001=TE001 AND TC002=TE002&#13;&#10;LEFT JOIN [TK].dbo.CMSMB WITH(NOLOCK) ON TC010=MB001&#13;&#10;WHERE TE001=TF001 AND TE002=TF002&#13;&#10;AND TE002 LIKE  '20251009017%'&#13;&#10;&#13;&#10; ORDER BY TE001,TE002,TE003,TF004">
         <Column Name="COMPANY" DataType="System.String"/>
         <Column Name="CREATOR" DataType="System.String"/>
@@ -1302,14 +1307,14 @@ namespace FastReport
       <TextObject Name="Text135" Left="473.65" Top="203.8" Width="236.25" Height="66.15" Border.Lines="Left, Right, Top" Font="標楷體, 10pt"/>
       <TextObject Name="Text148" Left="463.05" Top="123.65" Width="245.7" Height="18.9" Text="採購變更簽核單:[Table.UOF單號]" VertAlign="Center" Font="標楷體, 10pt"/>
       <TextObject Name="Text163" Left="463.05" Top="141.75" Width="245.7" Height="18.9" Text="聯絡人:[Table.聯絡人]" VertAlign="Center" Font="標楷體, 10pt"/>
-      <DataBand Name="Data1" Top="276.73" Width="718.2" Height="113.85" CanGrow="true" Guides="28.35,28.35,37.8,37.8,28.35,28.35,28.35,0,28.35,37.8,37.8,37.8,37.8,37.8" DataSource="Table">
+      <DataBand Name="Data1" Top="276.96" Width="718.2" Height="113.85" CanGrow="true" Guides="28.35,28.35,37.8,37.8,28.35,28.35,28.35,0,28.35,37.8,37.8,37.8,37.8,37.8" DataSource="Table">
         <TextObject Name="Text9" Left="1.15" Top="0.45" Width="75.6" Height="113.4" Border.Lines="All" CanGrow="true" GrowToBottom="true" Text="[Table.TF004]" Font="標楷體, 10pt"/>
         <TextObject Name="Text12" Left="76.75" Top="0.45" Width="170.1" Height="113.4" Border.Lines="All" CanGrow="true" GrowToBottom="true" Text="[Table.TF005]  (變更後)&#13;&#10;[Table.TF006]&#13;&#10;[Table.TF007]" Font="標楷體, 10pt"/>
         <TextObject Name="Text108" Left="246.85" Top="0.45" Width="75.6" Height="113.4" Border.Lines="All" CanGrow="true" GrowToBottom="true" Text="[Table.TF008]&#13;&#10;[Table.TF013]&#13;&#10;[Table.TF014]" Font="標楷體, 10pt"/>
         <TextObject Name="Text116" Left="322.45" Top="0.45" Width="75.6" Height="113.4" Border.Lines="All" CanGrow="true" GrowToBottom="true" Text="[Table.TF009]&#13;&#10;[Table.TF015]&#13;&#10;[Table.TF010]" Font="標楷體, 10pt"/>
         <TextObject Name="Text122" Left="398.05" Top="0.45" Width="75.6" Height="113.4" Border.Lines="All" CanGrow="true" GrowToBottom="true" Text="[Table.NEWTF011]&#13;&#10;[Table.NEWTF012]" HorzAlign="Right" Font="標楷體, 10pt"/>
         <TextObject Name="Text129" Left="473.65" Top="0.45" Width="236.25" Height="113.4" Border.Lines="All" CanGrow="true" GrowToBottom="true" Text="[Table.請購單身備註]&#13;&#10;[Table.TF017]&#13;&#10;[Table.外包裝及驗收標準]&#13;&#10;[Table.產品外觀]&#13;&#10;[Table.色澤]&#13;&#10;[Table.風味]&#13;&#10;[Table.產品批號]&#13;&#10;[Table.產地]" Font="標楷體, 10pt"/>
-        <ChildBand Name="Child1" Top="395.92" Width="718.2" Height="18.9" CompleteToNRows="4">
+        <ChildBand Name="Child1" Top="396.36" Width="718.2" Height="18.9" CompleteToNRows="4">
           <TextObject Name="Text151" Left="1.15" Width="75.6" Height="18.9" Border.Lines="Left, Right, Bottom" Font="標楷體, 10pt"/>
           <TextObject Name="Text152" Left="398.05" Width="75.6" Height="18.9" Border.Lines="Left, Right, Bottom" Font="標楷體, 10pt"/>
           <TextObject Name="Text153" Left="76.75" Width="170.1" Height="18.9" Border.Lines="Left, Right, Bottom" Text="//以下空白" VertAlign="Center" Font="標楷體, 10pt"/>
@@ -1318,7 +1323,7 @@ namespace FastReport
           <TextObject Name="Text156" Left="473.65" Width="236.25" Height="18.9" Border.Lines="Left, Right, Bottom" Font="標楷體, 10pt"/>
         </ChildBand>
       </DataBand>
-      <GroupFooterBand Name="GroupFooter1" Top="420.15" Width="718.2" Height="259.6">
+      <GroupFooterBand Name="GroupFooter1" Top="420.82" Width="718.2" Height="259.6">
         <TextObject Name="Text160" Top="3" Width="661.5" Height="18.9" Text="採購簽核意見:[Table.採購簽核意見]" Font="標楷體, 10pt"/>
         <TextObject Name="Text161" Top="22.35" Width="661.5" Height="18.9" Text="手動填寫意見:[P1]" Font="標楷體, 10pt"/>
         <TextObject Name="Text162" Left="28.35" Top="51.7" Width="652.05" Height="75.6" Text="確認後請蓋章或簽名回傳        隨貨附發票       COA      老楊採購單  &#13;&#10;進貨時間週一至週五 AM8:30-12:00 PM 13:00-16:00&#13;&#10;產品外包裝需標示公司名稱、地址、電話、原產地、主要成份或材料、數量、有效日期或製造日期&#13;&#10;" Font="標楷體, 10pt, style=Bold"/>
