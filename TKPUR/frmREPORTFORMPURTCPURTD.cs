@@ -712,6 +712,43 @@ namespace TKPUR
                 sqlConn.Close();
             }
         }  
+        /// <summary>
+        /// 20261202 檢查ERP採購單是否已核準(PURTC.TC014='Y')
+        /// </summary>
+        public bool CHECK_PURTC_APPROVED(string TC001, string TC002)
+        {
+            try
+            {
+                Class1 TKID = new Class1();
+                SqlConnectionStringBuilder sqlsb = new SqlConnectionStringBuilder(ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString);
+
+                //資料庫使用者密碼解密
+                sqlsb.Password = TKID.Decryption(sqlsb.Password);
+                sqlsb.UserID = TKID.Decryption(sqlsb.UserID);
+
+                using (SqlConnection conn = new SqlConnection(sqlsb.ConnectionString))
+                using (SqlCommand cmdCheck = new SqlCommand(@"
+                                    SELECT COUNT(*)
+                                    FROM [TK].dbo.PURTC WITH(NOLOCK)
+                                    WHERE TC001=@TC001 AND TC002=@TC002
+                                    AND TC014='Y'
+                                    ", conn))
+                {
+                    cmdCheck.Parameters.AddWithValue("@TC001", TC001);
+                    cmdCheck.Parameters.AddWithValue("@TC002", TC002);
+                    cmdCheck.CommandTimeout = 60;
+
+                    conn.Open();
+                    int count = Convert.ToInt32(cmdCheck.ExecuteScalar());
+                    return count > 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("檢查採購單核準狀態出錯: " + ex.Message, "錯誤");
+                return false;
+            }
+        }
         #endregion
          
         #region BUTTON 
@@ -725,11 +762,27 @@ namespace TKPUR
         }
         private void button3_Click(object sender, EventArgs e)
         {
+            string TC001 = textBox1.Text.Trim();
+            string TC002 = textBox2.Text.Trim();
+
+            if (string.IsNullOrEmpty(TC001) || string.IsNullOrEmpty(TC002))
+            {
+                MessageBox.Show("請先選擇要傳真的採購單", "提示");
+                return;
+            }
+
+            //20261202 檢查ERP採購單是否已核準(TC014='Y')，未核準不可傳真
+            if (!CHECK_PURTC_APPROVED(TC001, TC002))
+            {
+                MessageBox.Show("採購單 " + TC001 + "-" + TC002 + " 在ERP尚未核準，不可傳真", "提示");
+                return;
+            }
+
             //將已產生過的pdf，當傳真已確認，在「Z:\1300 資材部群組\傳真記錄區-待寄」
-            ADD_TBPURCHECKFAX(textBox1.Text.Trim(), textBox2.Text.Trim());
+            ADD_TBPURCHECKFAX(TC001, TC002);
 
             //產生侇真用的pdf、並呼傳真程式，在「Z:\1300 資材部群組\傳真記錄區-待寄」
-            PREPRINTS_FAX(comboBox1.Text.ToString(),textBox1.Text.Trim(), textBox2.Text.Trim(), textBox3.Text.Trim(), textBox5.Text.Trim());
+            PREPRINTS_FAX(comboBox1.Text.ToString(), TC001, TC002, textBox3.Text.Trim(), textBox5.Text.Trim());
      
         }
 
